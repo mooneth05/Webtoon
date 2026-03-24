@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebtoonMG — Baca Manga & Webtoon Gratis</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#08080e;--bg2:#0f0f1a;--card:#131320;--card2:#1b1b2a;
+  --border:#24243a;--accent:#ff3d6e;--a2:#ff8c00;--a3:#00d4ff;
+  --text:#eeeeff;--muted:#6a6a9a;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;overflow-x:hidden;min-height:100vh;font-size:14px;line-height:1.5;}
+button{font-family:inherit;cursor:pointer;}
+input{font-family:inherit;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+
+.page{display:none;}.page.active{display:block;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:999;height:56px;background:rgba(8,8,14,.97);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:10px;}
+.logo{font-size:18px;font-weight:900;background:linear-gradient(90deg,#ff3d6e,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;flex-shrink:0;}
+.logo em{-webkit-text-fill-color:var(--a3);font-style:normal;}
+.srch{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;transition:border-color .2s;}
+.srch:focus-within{border-color:var(--accent);}
+.srch input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;}
+.srch input::placeholder{color:var(--muted);}
+.nav-r{display:flex;gap:8px;flex-shrink:0;}
+.bo{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;background:transparent;border:1.5px solid var(--border);color:var(--text);transition:all .2s;}
+.bo:hover{border-color:var(--accent);color:var(--accent);}
+.bp{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--a2));border:none;color:#fff;}
+.bp:hover{opacity:.85;}
+
+/* HERO */
+.hero{padding:30px 16px 26px;background:radial-gradient(ellipse 70% 50% at 90% 40%,rgba(255,61,110,.13),transparent 65%),radial-gradient(ellipse 50% 60% at 5% 80%,rgba(0,212,255,.06),transparent 55%);}
+.hero h1{font-size:clamp(26px,7vw,50px);font-weight:900;line-height:1.05;letter-spacing:-.5px;margin-bottom:12px;}
+.hl1{display:block;color:var(--text);}
+.hl2{display:block;background:linear-gradient(90deg,#ff3d6e,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hl3{display:block;color:var(--a3);}
+.hero p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px;max-width:340px;}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+.bhp{padding:12px 20px;border-radius:10px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#ff3d6e,#ff8c00);border:none;color:#fff;box-shadow:0 4px 16px rgba(255,61,110,.35);transition:transform .2s;display:inline-flex;align-items:center;gap:6px;}
+.bhp:hover{transform:translateY(-2px);}
+.bhs{padding:12px 20px;border-radius:10px;font-size:13px;font-weight:700;background:var(--card);border:1.5px solid var(--border);color:var(--text);display:inline-flex;align-items:center;gap:6px;transition:border-color .2s;}
+.bhs:hover{border-color:var(--a3);color:var(--a3);}
+.hstats{display:flex;gap:26px;}
+.sv{font-size:22px;font-weight:900;background:linear-gradient(90deg,#ff3d6e,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sl{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-top:2px;}
+
+/* TABS */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 8px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:7px 15px;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tab.on,.tab:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* SEC */
+.sec{padding:16px 16px;}
+.sech{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.sect{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.dot{width:8px;height:8px;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.ball{font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;padding:4px 8px;}
+.ball:hover{background:rgba(255,61,110,.1);border-radius:6px;}
+
+/* SCROLL ROW */
+.srow{display:flex;gap:11px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.srow::-webkit-scrollbar{display:none;}
+
+/* SMALL CARD */
+.sc{flex-shrink:0;width:116px;cursor:pointer;transition:transform .2s;}
+.sc:hover{transform:translateY(-4px);}
+.sc-img{width:116px;height:155px;border-radius:11px;overflow:hidden;position:relative;margin-bottom:7px;box-shadow:0 6px 18px rgba(0,0,0,.6);}
+.sc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
+.sc:hover .sc-img img{transform:scale(1.06);}
+.sc-name{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sc-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* GRID */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+@media(min-width:480px){.mgrid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:640px){.mgrid{grid-template-columns:repeat(5,1fr);}}
+.mc{cursor:pointer;transition:transform .2s;}
+.mc:hover{transform:translateY(-3px);}
+.mc-img{border-radius:11px;overflow:hidden;position:relative;margin-bottom:6px;aspect-ratio:3/4;box-shadow:0 4px 14px rgba(0,0,0,.5);}
+.mc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
+.mc:hover .mc-img img{transform:scale(1.05);}
+.mc-name{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mc-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+.bmbtn{position:absolute;top:6px;right:6px;z-index:3;background:rgba(0,0,0,.7);border:none;color:#fff;width:26px;height:26px;border-radius:6px;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;}
+.bmbtn:hover,.bmbtn.on{background:var(--accent);}
+
+/* COVER OVERLAY */
+.cov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;}
+.cov-t{font-size:11px;font-weight:800;color:#fff;line-height:1.3;}
+.cov-m{font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;}
+.bdg{position:absolute;top:7px;left:7px;z-index:2;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.3px;}
+.bh{background:#ff3d6e;color:#fff;}.bn{background:#00d4ff;color:#000;}.bt{background:#ffd700;color:#000;}.bu{background:#7c3aed;color:#fff;}.bd{background:#27ae60;color:#fff;}
+.cov-ep{position:absolute;bottom:7px;right:7px;z-index:2;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.85);color:#fff;}
+.str{color:#ffd700;}
+
+/* LIST ITEMS */
+.lst{display:flex;flex-direction:column;gap:7px;}
+.li{display:flex;align-items:center;gap:11px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:11px;cursor:pointer;transition:all .2s;}
+.li:hover{border-color:rgba(255,61,110,.4);background:var(--card2);}
+.li-img{width:44px;height:58px;border-radius:8px;overflow:hidden;flex-shrink:0;}
+.li-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.li-inf{flex:1;min-width:0;}
+.li-t{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-s{font-size:11px;color:var(--accent);font-weight:700;margin:2px 0;}
+.li-g{font-size:10px;color:var(--muted);}
+.li-tm{font-size:10px;color:var(--muted);flex-shrink:0;}
+.rn{font-size:20px;font-weight:900;width:26px;text-align:center;flex-shrink:0;}
+.r1{color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,.5);}.r2{color:#c0c0c0;}.r3{color:#cd7f32;}.r0{color:var(--muted);}
+.rch{font-size:11px;font-weight:800;flex-shrink:0;}
+.ru{color:#00d4a0;}.rd{color:var(--accent);}
+
+/* GENRE GRID */
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+@media(min-width:600px){.ggrid{grid-template-columns:repeat(6,1fr);}}
+.gc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 8px;text-align:center;cursor:pointer;transition:all .22s;}
+.gc:hover{border-color:var(--accent);transform:translateY(-2px);}
+.gi{font-size:24px;margin-bottom:5px;}
+.gn{font-size:11px;font-weight:800;}
+.gc-c{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* PROMO */
+.promo{margin:6px 16px;border-radius:16px;background:linear-gradient(135deg,#1a0a2e,#2d0a1a 50%,#0a1a2e);border:1px solid rgba(255,61,110,.2);padding:22px 18px;position:relative;overflow:hidden;}
+.promo::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 50%,rgba(255,61,110,.14),transparent 50%),radial-gradient(circle at 10% 50%,rgba(0,212,255,.07),transparent 40%);}
+.ptag{display:inline-block;position:relative;background:var(--accent);color:#fff;font-size:10px;font-weight:800;padding:2px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.promo h2{font-size:22px;font-weight:900;margin-bottom:6px;position:relative;}
+.promo p{font-size:12px;color:var(--muted);position:relative;max-width:260px;line-height:1.65;}
+.pbtn{display:inline-block;margin-top:14px;background:#fff;color:#0a0a0f;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:900;border:none;position:relative;cursor:pointer;}
+.pbtn:hover{transform:scale(1.04);}
+
+/* ANN */
+.ann{margin:0 16px 4px;border-radius:12px;background:linear-gradient(135deg,#0a1a0a,#0f2a0f);border:1px solid rgba(0,200,80,.2);padding:13px 15px;display:flex;align-items:center;gap:11px;}
+.an-i{font-size:20px;flex-shrink:0;}
+.an-t{flex:1;font-size:12px;color:var(--muted);line-height:1.5;}
+.an-t strong{color:var(--text);font-size:13px;display:block;margin-bottom:2px;}
+.an-x{background:none;border:none;color:var(--muted);font-size:20px;padding:4px;flex-shrink:0;}
+.div{height:1px;background:var(--border);margin:4px 16px;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:26px 16px 20px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+@media(min-width:600px){.fg{grid-template-columns:2fr 1fr 1fr 1fr;}}
+.flo{font-size:18px;font-weight:900;background:linear-gradient(90deg,#ff3d6e,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:7px;}
+.flo em{-webkit-text-fill-color:var(--a3);font-style:normal;}
+.fb p{color:var(--muted);font-size:12px;line-height:1.65;}
+.fso{display:flex;gap:7px;margin-top:12px;}
+.fsb{width:32px;height:32px;background:var(--card);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;text-decoration:none;color:var(--text);-webkit-tap-highlight-color:rgba(255,61,110,.3);touch-action:manipulation;position:relative;z-index:10;}
+.fsb:hover{border-color:var(--accent);}
+.fc h4{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px;color:var(--muted);}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.fc ul li a{color:var(--muted);font-size:12px;}
+.fc ul li a:hover{color:var(--accent);}
+.fbot{padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);}
+
+/* FILTER DROPDOWN */
+.fdrop{position:absolute;right:16px;top:calc(100% + 6px);background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;z-index:200;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,.6);animation:su .2s ease;}
+.fdrop h4{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;}
+.fdrop-opts{display:flex;flex-wrap:wrap;gap:7px;}
+.fdrop-opt{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:all .15s;}
+.fdrop-opt.on,.fdrop-opt:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.fwrap{position:relative;}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:12px;font-size:13px;font-weight:700;z-index:9999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.6);pointer-events:none;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+
+/* MODALS */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:none;align-items:flex-end;justify-content:center;}
+.ov.on{display:flex;}
+@media(min-width:600px){.ov{align-items:center;}}
+.mod{background:var(--bg2);border:1px solid var(--border);border-radius:20px 20px 0 0;width:100%;max-width:460px;padding:28px 20px 42px;position:relative;animation:su .3s ease;}
+@media(min-width:600px){.mod{border-radius:20px;}}
+@keyframes su{from{transform:translateY(60px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.mx{position:absolute;top:13px;right:13px;background:var(--card);border:1px solid var(--border);color:var(--text);width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.mod h2{font-size:20px;font-weight:900;margin-bottom:5px;}
+.msub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.mg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.mg label{font-size:12px;font-weight:700;color:var(--muted);}
+.mi{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:11px 13px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s;width:100%;}
+.mi:focus{border-color:var(--accent);}
+.mi::placeholder{color:var(--muted);}
+.mbb{width:100%;padding:13px;border-radius:9px;font-size:14px;font-weight:800;border:none;margin-top:5px;}
+.mbp{background:linear-gradient(135deg,var(--accent),var(--a2));color:#fff;box-shadow:0 4px 14px rgba(255,61,110,.3);}
+.mbp:hover{opacity:.88;}
+.mbg{background:var(--card);border:1.5px solid var(--border);color:var(--text);margin-top:9px;}
+.mbg:hover{border-color:var(--accent);color:var(--accent);}
+.mdv{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;}
+.mdv::before,.mdv::after{content:'';flex:1;height:1px;background:var(--border);}
+.slb{display:flex;gap:8px;}
+.slb button{flex:1;padding:10px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:700;}
+.slb button:hover{border-color:var(--accent);}
+.msw{text-align:center;margin-top:14px;font-size:12px;color:var(--muted);}
+.msw button{color:var(--accent);background:none;border:none;font-weight:800;}
+
+/* ==================== DETAIL ==================== */
+.d-back{padding:13px 16px 0;}
+.bbk{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:700;}
+.bbk:hover{border-color:var(--accent);color:var(--accent);}
+.dc{width:100%;height:260px;overflow:hidden;position:relative;}
+.dc img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px) brightness(.55);}
+.dcf{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(8,8,14,.3) 60%,transparent 100%);}
+.dci{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;display:flex;align-items:flex-end;gap:13px;}
+.dct{width:78px;height:104px;border-radius:10px;overflow:hidden;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.8);border:2px solid rgba(255,255,255,.12);}
+.dct img{width:100%;height:100%;object-fit:cover;display:block;}
+.dch{}
+.dcb{font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px;display:inline-block;margin-bottom:5px;}
+.dctitle{font-size:19px;font-weight:900;color:#fff;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.9);}
+.dcg{font-size:11px;color:rgba(255,255,255,.55);margin-top:3px;}
+
+.db{padding:8px 16px 34px;}
+.dt{font-size:24px;font-weight:900;line-height:1.1;margin-bottom:9px;}
+.dtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.dtg{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--card);border:1px solid var(--border);color:var(--muted);}
+.dsr{display:flex;margin-bottom:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.dsi{flex:1;padding:13px 8px;text-align:center;border-right:1px solid var(--border);}
+.dsi:last-child{border-right:none;}
+.dsv{font-size:14px;font-weight:900;}
+.dsl{font-size:10px;color:var(--muted);font-weight:700;margin-top:3px;text-transform:uppercase;letter-spacing:.4px;}
+.dsy{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:18px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;}
+.dsy b{color:var(--text);}
+.dact{display:flex;gap:9px;margin-bottom:24px;}
+.br{flex:1;padding:13px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--a2));border:none;color:#fff;font-size:14px;font-weight:800;box-shadow:0 4px 14px rgba(255,61,110,.28);}
+.br:hover{opacity:.88;}
+.bs{flex:1;padding:13px;border-radius:11px;background:var(--card);border:1.5px solid var(--border);color:var(--text);font-size:14px;font-weight:800;}
+.bs:hover{border-color:var(--accent);color:var(--accent);}
+.chh{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
+.chht{font-size:15px;font-weight:800;}
+.bsort{font-size:12px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:5px 11px;border-radius:8px;}
+.bsort:hover{border-color:var(--accent);color:var(--accent);}
+.chlist{display:flex;flex-direction:column;gap:6px;}
+.chi{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:11px;cursor:pointer;transition:all .2s;}
+.chi:hover{border-color:rgba(255,61,110,.4);background:var(--card2);}
+.chi.done{opacity:.45;}
+.chi-th{width:56px;height:36px;border-radius:6px;overflow:hidden;flex-shrink:0;}
+.chi-th img{width:100%;height:100%;object-fit:cover;display:block;}
+.chn{font-size:13px;font-weight:900;color:var(--accent);flex-shrink:0;width:40px;}
+.chi-i{flex:1;min-width:0;}
+.chi-t{font-size:13px;font-weight:800;}
+.chi-d{font-size:11px;color:var(--muted);margin-top:1px;}
+.chnew{flex-shrink:0;font-size:9px;font-weight:800;padding:2px 6px;background:#00d4ff;color:#000;border-radius:4px;}
+.chlk{flex-shrink:0;font-size:15px;}
+
+/* ==================== READER ==================== */
+#page-reader{background:#040406;}
+.rnav{position:sticky;top:0;z-index:100;background:rgba(4,4,6,.97);border-bottom:1px solid #161620;padding:9px 14px;display:flex;align-items:center;gap:10px;}
+.rback{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;flex-shrink:0;}
+.rback:hover{background:rgba(255,255,255,.13);}
+.ri{flex:1;min-width:0;}
+.rt{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs{font-size:11px;color:#888;margin-top:1px;}
+.rct{font-size:12px;font-weight:700;color:#888;flex-shrink:0;}
+.rpanels{max-width:720px;margin:0 auto;background:#040406;}
+
+/* ===== MANGA PANELS ===== */
+.panel{width:100%;position:relative;overflow:hidden;display:block;}
+.panel+.panel{border-top:4px solid #080810;}
+.panel img{width:100%;display:block;object-fit:cover;}
+.panel img.h-full{height:100%;object-fit:cover;}
+
+/* Chapter title card */
+.ch-card{background:linear-gradient(135deg,#0a0a16,#12121e);padding:28px 20px;text-align:center;border-bottom:4px solid #080810;}
+.ch-card-num{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.ch-card-title{font-size:26px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:4px;}
+.ch-card-manga{font-size:12px;color:#444;}
+.ch-card-line{height:2px;width:60px;margin:12px auto 0;border-radius:2px;}
+
+/* Panel overlay effects */
+.pov{position:absolute;inset:0;pointer-events:none;}
+.pov-dark{background:rgba(0,0,0,.4);}
+.pov-bot{background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.2) 35%,transparent 60%);}
+.pov-top{background:linear-gradient(to bottom,rgba(0,0,0,.8) 0%,transparent 40%);}
+.pov-full{background:rgba(0,0,0,.35);}
+.pov-speed{background:repeating-conic-gradient(rgba(255,255,255,.025) 0deg,transparent 1deg,transparent 3deg,rgba(255,255,255,.025) 4deg);}
+.pov-vign{background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.7) 100%);}
+
+/* Speech bubble */
+.spb{position:absolute;background:rgba(255,255,255,.97);border-radius:14px;padding:9px 13px;max-width:52%;box-shadow:0 4px 20px rgba(0,0,0,.6);z-index:5;}
+.spb::after{content:'';position:absolute;border:9px solid transparent;}
+.spb.bl::after{border-top-color:rgba(255,255,255,.97);bottom:-17px;left:16px;}
+.spb.br::after{border-top-color:rgba(255,255,255,.97);bottom:-17px;right:16px;}
+.spb.tl::after{border-bottom-color:rgba(255,255,255,.97);top:-17px;left:16px;}
+.spb.tr::after{border-bottom-color:rgba(255,255,255,.97);top:-17px;right:16px;}
+.spb .spk{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.spb p{font-size:12px;font-weight:700;color:#111;line-height:1.5;margin:0;}
+
+/* Thought bubble */
+.thb{position:absolute;background:rgba(240,240,255,.93);border-radius:18px;padding:10px 14px;max-width:44%;font-size:12px;font-weight:600;color:#222;font-style:italic;line-height:1.5;z-index:5;border:2px solid rgba(180,180,220,.4);}
+
+/* Caption box */
+.capb{position:absolute;background:rgba(0,0,0,.88);padding:9px 14px;font-size:12px;color:rgba(255,255,255,.8);line-height:1.55;z-index:5;max-width:85%;}
+.capb.top{top:0;left:0;right:0;max-width:100%;}
+.capb.bot{bottom:0;left:0;right:0;max-width:100%;}
+.capb.tl{top:12px;left:0;border-radius:0 10px 10px 0;}
+.capb.bl{bottom:12px;left:0;border-radius:0 10px 10px 0;}
+.capb.br{bottom:12px;right:0;border-radius:10px 0 0 10px;text-align:right;}
+
+/* SFX text */
+.sfx{position:absolute;font-weight:900;z-index:5;line-height:1;-webkit-text-stroke:3px rgba(0,0,0,.85);paint-order:stroke fill;text-shadow:0 0 30px currentColor,0 0 60px currentColor;}
+
+/* Closing card */
+.closing{position:absolute;bottom:0;left:0;right:0;padding:24px 20px;text-align:center;z-index:5;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,transparent 100%);}
+.closing-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.closing-main{font-size:24px;font-weight:900;letter-spacing:2px;}
+
+/* Split panel */
+.split{display:flex;height:340px;}
+.split>div{flex:1;overflow:hidden;position:relative;}
+.split>div+div{border-left:4px solid #080810;}
+.split img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* Reader footer */
+.rfoot{padding:20px 16px 38px;background:#040406;border-top:1px solid #161620;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.rbtns{display:flex;gap:10px;}
+.rprev{padding:11px 18px;border-radius:10px;background:#141420;border:1px solid #252535;color:#666;font-size:13px;font-weight:700;}
+.rprev:hover:not(:disabled){background:#1e1e2e;color:#fff;}
+.rprev:disabled{opacity:.3;cursor:not-allowed;}
+.rnext{padding:11px 18px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--a2));border:none;color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(255,61,110,.28);}
+.rnext:hover:not(:disabled){opacity:.88;}
+.rnext:disabled{opacity:.3;cursor:not-allowed;}
+.rinfo{font-size:12px;color:#666;}
+
+/* Progress */
+.pgb{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--a2));z-index:9998;width:0%;display:none;}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="pgb" id="pgb"></div>
+
+<!-- ============ HOME ============ -->
+<div class="page active" id="page-home">
+  <nav class="nav">
+    <div class="logo" onclick="goHome()">WebtoonMG<em>.</em></div>
+    <div class="srch">
+      <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="#6a6a9a" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Cari manga, genre..." id="sinput" oninput="doSearch(this.value)">
+    </div>
+    <div class="nav-r">
+      <button class="bo" onclick="oMod('login')">Masuk</button>
+      <button class="bp" onclick="oMod('reg')">Daftar</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1><span class="hl1">Baca Manga</span><span class="hl2">&amp; Webtoon</span><span class="hl3">Gratis!</span></h1>
+    <p>Nikmati ribuan judul manga &amp; webtoon favorit kamu. Update harian, gratis selamanya.</p>
+    <div class="hcta">
+      <button class="bhp" onclick="openD(0)">🔥 Mulai Baca</button>
+      <button class="bhs" onclick="document.getElementById('str').scrollIntoView({behavior:'smooth'})">📊 Trending</button>
+    </div>
+    <div class="hstats">
+      <div><div class="sv">12.4K</div><div class="sl">Judul</div></div>
+      <div><div class="sv">2.1M</div><div class="sl">Pembaca</div></div>
+      <div><div class="sv">890K</div><div class="sl">Chapter</div></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab on" onclick="fG(this,'Semua')">Semua</div>
+    <div class="tab" onclick="fG(this,'Action')">⚔️ Action</div>
+    <div class="tab" onclick="fG(this,'Romance')">💕 Romance</div>
+    <div class="tab" onclick="fG(this,'Fantasy')">✨ Fantasy</div>
+    <div class="tab" onclick="fG(this,'Horror')">👻 Horror</div>
+    <div class="tab" onclick="fG(this,'Comedy')">😂 Comedy</div>
+    <div class="tab" onclick="fG(this,'Drama')">🎭 Drama</div>
+    <div class="tab" onclick="fG(this,'Sci-Fi')">🚀 Sci-Fi</div>
+  </div>
+
+  <div class="ann" id="ann">
+    <div class="an-i">🎉</div>
+    <div class="an-t"><strong>Update Besar!</strong>Fitur baca offline kini tersedia untuk semua pengguna!</div>
+    <button class="an-x" onclick="document.getElementById('ann').remove()">×</button>
+  </div>
+
+  <div class="sec" id="str">
+    <div class="sech"><div class="sect"><div class="dot" style="background:#ff3d6e"></div>Trending</div><button class="ball">Lihat Semua →</button></div>
+    <div class="srow" id="tRow"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><div class="sect"><div class="dot" style="background:#ff8c00"></div>Semua Manga</div><div class="fwrap"><button class="ball" onclick="togFilter()">Filter ↓</button><div class="fdrop" id="fdrop" style="display:none"><h4>Filter Genre</h4><div class="fdrop-opts" id="fdrop-opts"></div></div></div></div>
+    <div class="mgrid" id="mGrid"></div>
+  </div>
+
+  <div class="promo">
+    <div class="ptag">Premium</div>
+    <h2>Baca Tanpa Batas</h2>
+    <p>Akses semua chapter premium, baca offline, tanpa iklan. Hanya Rp 29.000/bulan.</p>
+    <button class="pbtn" onclick="oMod('reg')">Coba Gratis 7 Hari</button>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><div class="sect"><div class="dot" style="background:#00d4ff"></div>Update Terbaru</div><button class="ball">Lihat Semua →</button></div>
+    <div class="lst" id="uList"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><div class="sect"><div class="dot" style="background:#ffd700"></div>Ranking Minggu Ini</div></div>
+    <div class="lst" id="rkList"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><div class="sect"><div class="dot" style="background:#7c3aed"></div>Genre</div></div>
+    <div class="ggrid" id="gGrid"></div>
+  </div>
+
+  <div class="div"></div>
+  <footer>
+    <div class="fg">
+      <div class="fb"><div class="flo">WebtoonMG<em>.</em></div><p>Platform baca manga &amp; webtoon terlengkap di Indonesia.</p><div class="fso"><a href="https://x.com/mooneth05" target="_blank" class="fsb" title="Twitter/X @mooneth05"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.orynth.dev/" target="_blank" class="fsb" title="Orynth"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a><a href="https://github.com/mooneth05" target="_blank" class="fsb" title="GitHub mooneth05"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></a></div></div>
+      <div class="fc"><h4>Navigasi</h4><ul><li><a href="#" onclick="goHome();return false;">Beranda</a></li><li><a href="#" onclick="goHome();document.getElementById('str').scrollIntoView({behavior:'smooth'});return false;">Trending</a></li><li><a href="#" onclick="goHome();document.getElementById('uList').scrollIntoView({behavior:'smooth'});return false;">Terbaru</a></li><li><a href="#" onclick="fG(document.querySelector('.tab'),'Completed');return false;">Selesai</a></li></ul></div>
+      <div class="fc"><h4>Genre</h4><ul><li><a href="#" onclick="clickG('Action');return false;">Action</a></li><li><a href="#" onclick="clickG('Romance');return false;">Romance</a></li><li><a href="#" onclick="clickG('Fantasy');return false;">Fantasy</a></li><li><a href="#" onclick="clickG('Horror');return false;">Horror</a></li></ul></div>
+      <div class="fc"><h4>Info</h4><ul><li><a href="#" onclick="oMod('about');return false;">Tentang</a></li><li><a href="#" onclick="oMod('privacy');return false;">Privasi</a></li><li><a href="#" onclick="oMod('contact');return false;">Kontak</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2025 WebtoonMG</span><span>Made with ❤️ in Indonesia</span></div>
+  </footer>
+</div>
+
+<!-- ============ DETAIL ============ -->
+<div class="page" id="page-detail">
+  <nav class="nav">
+    <div class="logo" onclick="goHome()">WebtoonMG<em>.</em></div>
+    <div style="flex:1"></div>
+    <button class="bp" onclick="oMod('login')">Masuk</button>
+  </nav>
+  <div class="d-back"><button class="bbk" onclick="goHome()">← Kembali</button></div>
+  <div class="dc" id="dcov">
+    <img id="dcimg" src="" alt="">
+    <div class="dcf"></div>
+    <div class="dci">
+      <div class="dct"><img id="dthumb" src="" alt=""></div>
+      <div class="dch">
+        <div class="dcb bh" id="dbdg"></div>
+        <div class="dctitle" id="dcttl"></div>
+        <div class="dcg" id="dcg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="db">
+    <div class="dt" id="dtitle"></div>
+    <div class="dtags" id="dtags"></div>
+    <div class="dsr" id="dstats"></div>
+    <div class="dsy" id="dsyn"></div>
+    <div class="dact">
+      <button class="br" id="btnR">📖 Baca Chapter 1</button>
+      <button class="bs" id="btnS" onclick="togBmD()">🔖 Simpan</button>
+    </div>
+    <div class="chh"><div class="chht">Daftar Chapter</div><button class="bsort" id="bsort" onclick="togSort()">↕ Terbaru</button></div>
+    <div class="chlist" id="chlist"></div>
+  </div>
+</div>
+
+<!-- ============ READER ============ -->
+<div class="page" id="page-reader">
+  <nav class="rnav">
+    <button class="rback" onclick="backD()">← Detail</button>
+    <div class="ri">
+      <div class="rt" id="rttl"></div>
+      <div class="rs" id="rsub"></div>
+    </div>
+    <div class="rct" id="rcnt"></div>
+  </nav>
+  <div class="rpanels" id="rpanels"></div>
+  <div class="rfoot">
+    <div class="rbtns">
+      <button class="rprev" id="bprev" onclick="navCh(-1)">← Sebelumnya</button>
+      <button class="rnext" id="bnext" onclick="navCh(1)">Selanjutnya →</button>
+    </div>
+    <div class="rinfo" id="rinfo"></div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="ov" id="ov-login" onclick="cMod('login')">
+  <div class="mod" onclick="event.stopPropagation()">
+    <button class="mx" onclick="cMod('login')">✕</button>
+    <h2>Selamat Datang! 👋</h2>
+    <div class="msub">Masuk untuk melanjutkan membaca &amp; menyimpan progress.</div>
+    <div class="mg"><label>Email</label><input type="email" class="mi" placeholder="email@kamu.com"></div>
+    <div class="mg"><label>Password</label><input type="password" class="mi" placeholder="••••••••"></div>
+    <button class="mbb mbp" onclick="fakeL()">Masuk Sekarang</button>
+    <button class="mbb mbg">Lupa Password?</button>
+    <div class="mdv">atau</div>
+    <div class="slb"><button onclick="fakeL()">🔵 Google</button><button onclick="fakeL()">📘 Facebook</button></div>
+    <div class="msw">Belum punya akun? <button onclick="oMod('reg')">Daftar Gratis</button></div>
+  </div>
+</div>
+<div class="ov" id="ov-reg" onclick="cMod('reg')">
+  <div class="mod" onclick="event.stopPropagation()">
+    <button class="mx" onclick="cMod('reg')">✕</button>
+    <h2>Daftar Gratis 🎉</h2>
+    <div class="msub">Buat akun &amp; nikmati semua fitur WebtoonMG.</div>
+    <div class="mg"><label>Username</label><input type="text" class="mi" placeholder="nama_keren_kamu"></div>
+    <div class="mg"><label>Email</label><input type="email" class="mi" placeholder="email@kamu.com"></div>
+    <div class="mg"><label>Password</label><input type="password" class="mi" placeholder="Minimal 8 karakter"></div>
+    <button class="mbb mbp" onclick="fakeL()">Daftar Sekarang</button>
+    <div class="mdv">atau</div>
+    <div class="slb"><button onclick="fakeL()">🔵 Google</button><button onclick="fakeL()">📘 Facebook</button></div>
+    <div class="msw">Sudah punya akun? <button onclick="oMod('login')">Masuk</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ov-about" onclick="cMod('about')">
+  <div class="mod" onclick="event.stopPropagation()">
+    <button class="mx" onclick="cMod('about')">✕</button>
+    <h2>Tentang WebtoonMG 📖</h2>
+    <div class="msub">Platform baca manga & webtoon terlengkap di Indonesia. Kami menyediakan ribuan judul pilihan dengan update harian, gratis selamanya.</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13px;color:var(--muted);line-height:1.8;">
+      <div>📅 Berdiri sejak 2024</div>
+      <div>🇮🇩 Made in Indonesia</div>
+      <div>📚 12.000+ judul tersedia</div>
+      <div>👥 2.1 juta pembaca aktif</div>
+    </div>
+    <button class="mbb mbp" style="margin-top:16px;" onclick="cMod('about')">Tutup</button>
+  </div>
+</div>
+<div class="ov" id="ov-privacy" onclick="cMod('privacy')">
+  <div class="mod" onclick="event.stopPropagation()">
+    <button class="mx" onclick="cMod('privacy')">✕</button>
+    <h2>Kebijakan Privasi 🔒</h2>
+    <div class="msub">Kami menjaga privasi kamu dengan serius.</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:12px;color:var(--muted);line-height:1.9;">
+      <div>• Data membaca tersimpan hanya di perangkatmu (localStorage)</div>
+      <div>• Kami tidak menjual data pribadi ke pihak ketiga</div>
+      <div>• Cookie hanya digunakan untuk sesi login</div>
+      <div>• Kamu bisa hapus data kapan saja dari pengaturan browser</div>
+    </div>
+    <button class="mbb mbp" style="margin-top:16px;" onclick="cMod('privacy')">Mengerti</button>
+  </div>
+</div>
+<div class="ov" id="ov-contact" onclick="cMod('contact')">
+  <div class="mod" onclick="event.stopPropagation()">
+    <button class="mx" onclick="cMod('contact')">✕</button>
+    <h2>Hubungi Kami 💬</h2>
+    <div class="msub">Ada pertanyaan atau masukan? Kami siap membantu!</div>
+    <div class="mg"><label>Nama</label><input type="text" class="mi" placeholder="Nama kamu"></div>
+    <div class="mg"><label>Email</label><input type="email" class="mi" placeholder="email@kamu.com"></div>
+    <div class="mg"><label>Pesan</label><textarea class="mi" rows="3" placeholder="Tulis pesanmu..." style="resize:none;"></textarea></div>
+    <button class="mbb mbp" onclick="showT('Pesan terkirim! Kami akan membalas segera 📨');cMod('contact');">Kirim Pesan</button>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   VALID PICSUM IDs (tested, confirmed working: 10-1000 range)
+   Format: https://picsum.photos/id/{N}/W/H
+================================================================ */
+// Curated ID pools by mood/genre
+var PIC = {
+  // Dark, dramatic, action
+  action: [10,11,15,20,22,25,28,30,33,36,40,42,45,48,50,55,60,65,70,75,80,85,90,95,100,107,110,115,120,125],
+  // Warm, soft, romantic
+  romance: [12,14,16,18,23,27,32,37,44,49,52,57,62,67,72,77,82,87,92,97,102,108,112,117,122,127,132,137,142,147],
+  // Moody, dark, atmospheric
+  horror: [13,17,19,21,24,26,29,31,34,38,41,43,46,51,53,58,63,68,73,78,83,88,93,98,103,109,113,118,123,128],
+  // Epic, grand, landscape
+  fantasy: [53,57,61,67,71,76,81,86,91,96,101,106,111,116,121,126,131,136,141,146,151,156,161,166,171,176,181,186,191,196],
+  // Wide landscape shots
+  wide: [200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225],
+  // Portrait / close-up feel
+  face: [64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90],
+  // Cover images per manga (fixed IDs for consistency)
+  covers: [10,20,30,40,50,60,70,80,90,100,110,120]
+};
+
+function purl(id, w, h) {
+  return 'https://picsum.photos/id/' + id + '/' + w + '/' + h;
+}
+function pick(arr, seed) {
+  return arr[((seed % arr.length) + arr.length) % arr.length];
+}
+
+/* ================================================================
+   MANGA DATA
+================================================================ */
+var CTT = ["Awal Segalanya","Kebangkitan","Batas Kekuatan","Musuh Baru","Rahasia Terungkap","Pertarungan Pertama","Aliansi Baru","Pengkhianatan","Di Balik Kegelapan","Badai Mendekat","Titik Balik","Kekuatan Sejati","Hancur Segalanya","Bangkit Kembali","Pertaruhan Terakhir","Kebenaran Pahit","Cahaya di Ujung","Ikatan Tak Terhapus","Hari Penentuan","Akhir Babak Pertama"];
+
+function relD(d){if(!d)return"Hari ini";if(d===1)return"Kemarin";if(d<7)return d+" hari lalu";if(d<30)return Math.floor(d/7)+" minggu lalu";return Math.floor(d/30)+" bulan lalu";}
+
+var M = [
+  {id:0,title:"Shadow Monarch",g:["Action","Fantasy"],b:"hot",r:4.9,v:"8.2M",tc:142,s:"Ongoing",gt:"action",ac:"#7c3aed",
+   sy:"<b>Sung Jin-Woo</b>, pemburu paling lemah di dunia, menemukan dungeon misterius yang mengubah hidupnya selamanya. Kini ia bisa meningkatkan level seperti karakter game dan membangun pasukan bayangan yang tak terkalahkan. Apakah ia bisa membuka misteri dan melindungi dunia dari ancaman yang jauh lebih besar?"},
+  {id:1,title:"Crimson Petal",g:["Romance","Drama"],b:"new",r:4.8,v:"5.6M",tc:88,s:"Ongoing",gt:"romance",ac:"#ff3d6e",
+   sy:"<b>Hana</b> tidak pernah menyangka akan jatuh cinta dengan CEO misterius bernama <b>Ryu Jihan</b>. Di balik dinginnya sikap Jihan, tersimpan luka mendalam yang hanya bisa disembuhkan oleh ketulusan Hana. Kisah cinta penuh rintangan, rahasia gelap, dan perjuangan untuk saling memahami."},
+  {id:2,title:"Dragon's Oath",g:["Fantasy","Action"],b:"top",r:4.7,v:"7.1M",tc:210,s:"Completed",gt:"fantasy",ac:"#ff8c00",
+   sy:"Di dunia di mana naga dan manusia hidup berdampingan, <b>Kaito</b> menemukan telur naga terakhir. Ikatan yang terbentuk antara mereka mengubah nasib seluruh kerajaan. Dengan kekuatan naga di sisinya, Kaito harus menghadapi musuh yang ingin menghancurkan perdamaian."},
+  {id:3,title:"Midnight Classroom",g:["Horror","Thriller"],b:"up",r:4.6,v:"3.4M",tc:65,s:"Ongoing",gt:"horror",ac:"#00d4ff",
+   sy:"Sebuah kelas yang terkunci 20 tahun tiba-tiba dibuka kembali. <b>Ren</b> dan teman-temannya menemukan bahwa murid yang pernah belajar di kelas itu menghilang satu per satu. Ketika mereka mencoba menyelidiki, teror sebenarnya baru saja dimulai."},
+  {id:4,title:"Sweet Disaster",g:["Comedy","Romance"],b:"new",r:4.5,v:"4.2M",tc:55,s:"Ongoing",gt:"romance",ac:"#ffd700",
+   sy:"<b>Mika</b> tidak pernah berencana berbagi apartemen dengan musuh bebuyutannya, <b>Takeshi</b>. Kebersamaan penuh kekacauan ini perlahan mengubah kebencian menjadi sesuatu yang jauh lebih hangat."},
+  {id:5,title:"Void Walker",g:["Sci-Fi","Action"],b:"hot",r:4.8,v:"6.3M",tc:98,s:"Ongoing",gt:"action",ac:"#00d4ff",
+   sy:"<b>ARIA</b> adalah android pertama yang memiliki kesadaran sejati. Ketika perusahaan ingin menghapus kesadarannya, ia melarikan diri bersama hacker bernama <b>Zero</b>. Mereka harus membuktikan android pun berhak untuk hidup bebas."},
+  {id:6,title:"Sakura No Chi",g:["Romance","Slice of Life"],b:"top",r:4.7,v:"5.0M",tc:120,s:"Completed",gt:"romance",ac:"#ff3d6e",
+   sy:"Di bawah pohon sakura yang sama, <b>Yui</b> dan <b>Haruto</b> bertemu setiap tahun selama 10 tahun. Dari masa kanak-kanak hingga dewasa, mereka tak pernah mengungkapkan perasaan sesungguhnya."},
+  {id:7,title:"Iron Throne",g:["Action","Drama"],b:"up",r:4.6,v:"4.8M",tc:175,s:"Ongoing",gt:"fantasy",ac:"#ffd700",
+   sy:"Setelah raja terbunuh, kerajaan <b>Valoria</b> tenggelam dalam perang saudara. <b>Kael</b>, pangeran yang diasingkan, kembali dengan pasukan misterius untuk merebut kembali takhtanya."},
+  {id:8,title:"Ghost Bride",g:["Horror","Romance"],b:"new",r:4.4,v:"2.8M",tc:44,s:"Ongoing",gt:"horror",ac:"#7c3aed",
+   sy:"<b>Liora</b> meninggal di malam pernikahannya, namun jiwanya tidak bisa pergi. Melalui cermin antik ia meminta bantuan <b>Dae</b>, satu-satunya yang bisa melihatnya."},
+  {id:9,title:"Level Zero Hero",g:["Action","Comedy"],b:"hot",r:4.9,v:"9.5M",tc:188,s:"Ongoing",gt:"action",ac:"#27ae60",
+   sy:"Di dunia di mana semua orang memiliki kekuatan super, <b>Ito Masa</b> lahir tanpa kemampuan apapun. Namun justru ia yang menjadi pahlawan terbesar — bukan dengan kekuatan, tapi dengan kecerdasan dan keberanian."},
+  {id:10,title:"Azure Depths",g:["Fantasy","Adventure"],b:"new",r:4.5,v:"3.7M",tc:72,s:"Ongoing",gt:"fantasy",ac:"#00d4ff",
+   sy:"Lautan menyimpan rahasia lebih tua dari peradaban manusia. <b>Marina</b> menemukan kota kuno di dasar laut dan terjebak di antara dua dunia — permukaan dan kedalaman."},
+  {id:11,title:"Neon Ronin",g:["Action","Sci-Fi"],b:"top",r:4.7,v:"5.5M",tc:130,s:"Ongoing",gt:"action",ac:"#ff3d6e",
+   sy:"Neo-Osaka 2089. <b>Kira</b>, ronin cyber dengan pedang plasma, berkelana di kota dikuasai korporasi jahat. Setiap kontrak membawanya lebih dekat ke kebenaran tentang kematian gurunya."}
+];
+
+// Pre-build chapters
+M.forEach(function(m){
+  m.chs=[];
+  for(var i=m.tc;i>=1;i--){
+    m.chs.push({num:i,title:i<=CTT.length?CTT[i-1]:"Chapter "+i,date:relD(m.tc-i),isNew:i>m.tc-3,isLock:i>m.tc-5&&i%3===0,read:i<m.tc-10});
+  }
+});
+
+/* ================================================================
+   DIALOGUE & CAPTION DATA
+================================================================ */
+var DLG = {
+  action:[
+    {spk:"Jin-Woo",txt:"Kekuatan sejati bukan soal level — tapi tekad yang tidak pernah padam!"},
+    {spk:"Musuh",txt:"Tidak mungkin... kamu seharusnya sudah kalah sejak tadi!"},
+    {spk:"Narasi",txt:"Saat itu, seluruh dunia merasakan gemetar yang belum pernah ada sebelumnya..."},
+    {spk:"Kaito",txt:"Aku tidak akan mundur! Tidak sekarang, tidak pernah!"},
+    {spk:"Zero",txt:"Sistem mendeteksi anomali. Kekuatan yang terukur melampaui batas maksimum..."},
+    {spk:"Kira",txt:"Pedang ini bukan hanya besi — ia adalah janji yang belum tertepati."},
+    {spk:"Ito",txt:"Kalian semua bilang aku lemah. Buktikan kalian benar!"}
+  ],
+  romance:[
+    {spk:"Hana",txt:"Kenapa... kamu selalu ada di sini, tepat saat aku butuh seseorang?"},
+    {spk:"Jihan",txt:"Aku tidak bisa membayangkan hari tanpamu. Itu kebenarannya."},
+    {spk:"Narasi",txt:"Dalam satu detik itu, waktu seolah berhenti. Hanya ada mereka berdua."},
+    {spk:"Yui",txt:"Haruto... apakah sakura ini akan terus mekar setiap tahun untukmu?"},
+    {spk:"Mika",txt:"Ugh, kenapa kamu harus se-menyebalkan itu tapi sekaligus se-perhatian itu?!"},
+    {spk:"Narasi",txt:"Perasaan itu tumbuh perlahan, seperti bunga yang tidak tahu kapan mekarnya."},
+    {spk:"Jihan",txt:"Aku bukan tipe yang pandai mengungkapkan kata-kata. Tapi... aku di sini."}
+  ],
+  horror:[
+    {spk:"Ren",txt:"Ada yang aneh... ruangan ini tidak ada di peta gedung sekolah."},
+    {spk:"Liora",txt:"Tolong... aku hanya ingin tahu mengapa aku mati malam itu."},
+    {spk:"Narasi",txt:"Tidak ada yang bisa mempersiapkan mereka untuk apa yang ada di balik pintu itu."},
+    {spk:"???",txt:"Kkk... apakah kamu pikir kamu bisa kabur? Tidak ada yang pernah berhasil..."},
+    {spk:"Dae",txt:"Liora, apa pun yang terjadi — aku tidak akan meninggalkanmu sendirian."},
+    {spk:"Narasi",txt:"Bayangan itu bergerak. Tapi tidak ada angin. Tidak ada sumber cahaya di sini..."}
+  ],
+  fantasy:[
+    {spk:"Kaito",txt:"Naga ini bukan hanya makhluk — dia adalah separuh jiwaku yang hilang."},
+    {spk:"Kael",txt:"Kerajaan ini bukan milik siapapun yang duduk di atas takhta. Ini milik rakyatnya."},
+    {spk:"Narasi",txt:"Dari celah dimensi itu, cahaya paling purba di alam semesta mulai bersinar."},
+    {spk:"Marina",txt:"Di kedalaman ini, aku menemukan sesuatu yang lebih besar dari diriku sendiri."},
+    {spk:"Oracle",txt:"Takdir bukan garis lurus, Anak Cahaya. Ia adalah jaring yang kamu tenun sendiri."},
+    {spk:"Narasi",txt:"Dan saat pedang itu terangkat, langit pun terbelah menjadi dua warna yang berbeda."}
+  ]
+};
+
+var CAP = {
+  action:["Tiga hari sebelum turnamen besar...","Satu jam setelah pertempuran berakhir.","Di suatu tempat di luar batas kota...","Sementara itu, di markas musuh...","Kekuatan baru mulai terjaga dari tidurnya.","Akhir dari satu babak. Awal dari yang lebih gelap.","Waktu tersisa: 3 menit."],
+  romance:["Musim semi, tiga bulan kemudian.","Malam itu, hujan turun sangat deras.","Satu minggu setelah pertemuan yang tidak terduga.","Di sudut kafe yang biasa mereka kunjungi berdua.","Perasaan itu, sekali lagi, datang tanpa diundang.","Bunga sakura mulai gugur, seperti kata-kata yang tidak terucap."],
+  horror:["Tengah malam. Lantai tiga. Koridor ujung timur.","24 jam sebelum kejadian yang mengubah segalanya.","Tidak ada yang keluar dari ruangan itu sejak 1999.","Di balik dinding itu, sesuatu bernapas.","Catatan terakhir yang ditemukan di laci meja guru.","Malam ketujuh. Korban ketiga."],
+  fantasy:["Di negeri yang belum memiliki nama.","Seribu tahun setelah perang para dewa.","Ketika batas antara dunia mulai menipis...","Di puncak gunung yang tidak ada di peta manapun.","Ramalan kuno menyebutnya sebagai Hari Pembuka.","Kekuatan itu sudah menunggu. Sejak sebelum waktu bermula."]
+};
+
+var SFX = {
+  action:[{t:"BAAAAM!",c:"#ff3d6e"},{t:"CRACK!",c:"#ff8c00"},{t:"SLASH!!",c:"#ffd700"},{t:"BOOOOM!",c:"#ff3d6e"},{t:"RRRGH!!",c:"#7c3aed"},{t:"CRASH!",c:"#ff8c00"}],
+  romance:[{t:"♡",c:"#ff6b9d"},{t:"*klik*",c:"#ffb3cc"},{t:"...",c:"#ff3d6e"}],
+  horror:[{t:"KREEK...",c:"#00d4ff"},{t:"GRAAAAH!",c:"#ff3d6e"},{t:"...sssh",c:"#888"},{t:"BAANG!",c:"#7c3aed"}],
+  fantasy:[{t:"KRAKOOM!",c:"#ffd700"},{t:"WHOOOOSH!",c:"#00d4ff"},{t:"RUMBLE!!",c:"#ff8c00"},{t:"CRACK!",c:"#7c3aed"}]
+};
+
+/* ================================================================
+   PANEL BUILDER
+================================================================ */
+function imgTag(id, w, h, style) {
+  style = style || '';
+  return '<img src="' + purl(id, w, h) + '" alt="" loading="lazy" style="' + style + '" onerror="this.style.background=\'#131320\';this.style.minHeight=\'200px\';">';
+}
+
+function buildPanels(m, chNum) {
+  var gt = m.gt;
+  var pool = PIC[gt] || PIC.action;
+  var dlg = DLG[gt] || DLG.action;
+  var cap = CAP[gt] || CAP.action;
+  var sfx = SFX[gt] || SFX.action;
+  var acc = m.ac;
+  var s = m.id * 31 + chNum * 7; // seed
+
+  // Helper: pick from pool
+  function img(offset, w, h) {
+    return pick(pool, s + offset);
+  }
+  function d(offset) { return dlg[(s + offset) % dlg.length]; }
+  function c(offset) { return cap[(s + offset) % cap.length]; }
+  function fx(offset) { return sfx[(s + offset) % sfx.length]; }
+  function wide(offset) { return pick(PIC.wide, s + offset); }
+  function face(offset) { return pick(PIC.face, s + offset); }
+
+  var panels = [];
+
+  // ── 0: Chapter title card ──
+  panels.push(
+    '<div class="ch-card">' +
+    '<div class="ch-card-num" style="color:'+acc+'">— CHAPTER ' + chNum + ' —</div>' +
+    '<div class="ch-card-title">' + (CTT[(chNum - 1) % CTT.length]) + '</div>' +
+    '<div class="ch-card-manga">' + m.title + '</div>' +
+    '<div class="ch-card-line" style="background:linear-gradient(90deg,'+acc+',transparent)"></div>' +
+    '</div>'
+  );
+
+  // ── 1: Wide establishing + caption top ──
+  panels.push(
+    '<div class="panel">' +
+    imgTag(wide(1), 720, 380, 'filter:brightness(.65) contrast(1.1) saturate(1.2);') +
+    '<div class="pov pov-bot"></div>' +
+    '<div class="pov pov-top"></div>' +
+    '<div class="capb top" style="border-bottom:2px solid '+acc+';">' + c(1) + '</div>' +
+    '</div>'
+  );
+
+  // ── 2: Full dramatic image (tall) ──
+  panels.push(
+    '<div class="panel">' +
+    imgTag(img(2), 720, 500, 'filter:contrast(1.2) brightness(.7) saturate(1.3);') +
+    '<div class="pov pov-vign"></div>' +
+    '</div>'
+  );
+
+  // ── 3: Genre image + speech bubble bottom-left ──
+  var d3 = d(3);
+  panels.push(
+    '<div class="panel" style="min-height:320px;">' +
+    imgTag(img(3), 720, 420, 'filter:brightness(.62) saturate(1.2);') +
+    '<div class="pov pov-dark"></div>' +
+    '<div class="spb bl" style="bottom:55px;left:20px;">' +
+    '<div class="spk" style="color:'+acc+'">'+d3.spk+'</div><p>'+d3.txt+'</p>' +
+    '</div>' +
+    '</div>'
+  );
+
+  // ── 4: SFX action panel ──
+  var fx4 = fx(4);
+  panels.push(
+    '<div class="panel">' +
+    imgTag(img(4), 720, 380, 'filter:contrast(1.35) brightness(.55) saturate(1.5);') +
+    '<div class="pov pov-speed"></div>' +
+    '<div class="pov pov-full"></div>' +
+    '<div class="sfx" style="top:20%;left:8%;font-size:clamp(36px,7vw,64px);color:'+fx4.c+';">'+fx4.t+'</div>' +
+    '</div>'
+  );
+
+  // ── 5: Split panel ──
+  panels.push(
+    '<div class="panel">' +
+    '<div class="split">' +
+    '<div>' + imgTag(img(5), 360, 340, 'filter:brightness(.7) saturate(1.2);') + '<div class="pov pov-bot"></div></div>' +
+    '<div>' + imgTag(face(5), 360, 340, 'filter:brightness(.65) saturate(1.1);') + '<div class="pov pov-bot"></div></div>' +
+    '</div>' +
+    '</div>'
+  );
+
+  // ── 6: Portrait + speech bubble top-right ──
+  var d6 = d(6);
+  panels.push(
+    '<div class="panel" style="min-height:340px;">' +
+    imgTag(face(6), 720, 480, 'filter:brightness(.6) contrast(1.15) saturate(1.1);') +
+    '<div class="pov pov-dark"></div>' +
+    '<div class="spb tr" style="top:22px;right:18px;">' +
+    '<div class="spk" style="color:'+acc+'">'+d6.spk+'</div><p>'+d6.txt+'</p>' +
+    '</div>' +
+    '</div>'
+  );
+
+  // ── 7: Wide scenic + thought bubble caption ──
+  panels.push(
+    '<div class="panel">' +
+    imgTag(wide(7), 720, 360, 'filter:brightness(.58) saturate(1.3) contrast(1.1);') +
+    '<div class="pov pov-bot"></div>' +
+    '<div class="thb" style="bottom:22px;right:18px;">' + c(7) + '</div>' +
+    '</div>'
+  );
+
+  // ── 8: Action flash + second SFX ──
+  var fx8 = fx(8);
+  panels.push(
+    '<div class="panel">' +
+    imgTag(img(8), 720, 440, 'filter:contrast(1.4) brightness(.5) saturate(1.6);') +
+    '<div class="pov pov-speed"></div>' +
+    '<div class="pov" style="background:radial-gradient(circle at 55% 45%,rgba(255,200,0,.12),transparent 55%);"></div>' +
+    '<div class="sfx" style="bottom:22%;right:6%;font-size:clamp(28px,5vw,50px);color:'+fx8.c+';">'+fx8.t+'</div>' +
+    '</div>'
+  );
+
+  // ── 9: Two speech bubbles ──
+  var d9a = d(9), d9b = d(10);
+  panels.push(
+    '<div class="panel" style="min-height:360px;">' +
+    imgTag(img(9), 720, 420, 'filter:brightness(.55) saturate(1.15);') +
+    '<div class="pov pov-full"></div>' +
+    '<div class="spb bl" style="top:22px;left:18px;">' +
+    '<div class="spk" style="color:'+acc+'">'+d9a.spk+'</div><p>'+d9a.txt+'</p>' +
+    '</div>' +
+    '<div class="spb br" style="bottom:30px;right:18px;background:rgba(20,20,40,.96);">' +
+    '<div class="spk" style="color:#aaa">'+d9b.spk+'</div><p style="color:#ccc;">'+d9b.txt+'</p>' +
+    '</div>' +
+    '</div>'
+  );
+
+  // ── 10: Caption bottom + genre image ──
+  panels.push(
+    '<div class="panel">' +
+    imgTag(img(10), 720, 400, 'filter:brightness(.6) saturate(1.2);') +
+    '<div class="pov pov-top"></div>' +
+    '<div class="pov pov-bot"></div>' +
+    '<div class="capb bl" style="border-left:3px solid '+acc+';">' + c(10) + '</div>' +
+    '</div>'
+  );
+
+  // ── 11: Tall dramatic closing ──
+  panels.push(
+    '<div class="panel" style="position:relative;">' +
+    imgTag(img(11), 720, 520, 'filter:brightness(.42) contrast(1.35) saturate(1.5);') +
+    '<div class="pov pov-vign"></div>' +
+    '<div class="pov" style="background:linear-gradient(to top,rgba(0,0,0,.95) 0%,transparent 55%);"></div>' +
+    '<div class="closing">' +
+    '<div class="closing-sub">— '+m.title+' —</div>' +
+    '<div class="closing-main" style="color:'+acc+';text-shadow:0 0 24px '+acc+';">Bersambung...</div>' +
+    '</div>' +
+    '</div>'
+  );
+
+  return panels;
+}
+
+/* ================================================================
+   STATE
+================================================================ */
+var curId=0, curCh=0, sortD=true;
+
+// ── Persistent storage helpers ──
+function loadBms() {
+  try { return JSON.parse(localStorage.getItem('wmg_bms') || '{}'); } catch(e) { return {}; }
+}
+function saveBms() {
+  try { localStorage.setItem('wmg_bms', JSON.stringify(bms)); } catch(e) {}
+}
+function saveProgress(mangaId, chIdx) {
+  try {
+    var prog = JSON.parse(localStorage.getItem('wmg_prog') || '{}');
+    prog[mangaId] = chIdx;
+    localStorage.setItem('wmg_prog', JSON.stringify(prog));
+  } catch(e) {}
+}
+function getSavedProgress(mangaId) {
+  try {
+    var prog = JSON.parse(localStorage.getItem('wmg_prog') || '{}');
+    return (prog[mangaId] !== undefined) ? prog[mangaId] : null;
+  } catch(e) { return null; }
+}
+
+var bms = loadBms();
+
+/* ================================================================
+   HOME
+================================================================ */
+function bLbl(b){return{hot:'🔥 Hot',new:'✨ New',top:'🏆 Top',up:'📈 Up',done:'✅ Done'}[b]||b;}
+function bCls(b){return{hot:'bh',new:'bn',top:'bt',up:'bu',done:'bd'}[b]||'bh';}
+
+function renderHome() {
+  // Trending
+  var h='';
+  for(var i=0;i<6;i++){
+    var m=M[i], cid=PIC.covers[m.id];
+    h+='<div class="sc" onclick="openD('+m.id+')">'
+      +'<div class="sc-img">'
+      +'<img src="'+purl(cid,240,320)+'" alt="'+m.title+'" loading="lazy">'
+      +'<div class="bdg '+bCls(m.b)+'">'+bLbl(m.b)+'</div>'
+      +'<div class="cov"><div class="cov-t">'+m.title+'</div><div class="cov-m"><span class="str">★</span> '+m.r+'</div></div>'
+      +'<div class="cov-ep">'+m.tc+' ch</div>'
+      +'</div>'
+      +'<div class="sc-name">'+m.title+'</div><div class="sc-sub">'+m.g[0]+'</div>'
+      +'</div>';
+  }
+  document.getElementById('tRow').innerHTML=h;
+  renderGrid('Semua');
+
+  // Updates
+  h='';
+  M.slice(0,7).forEach(function(m){
+    var ch=m.chs[0], cid=PIC.covers[m.id];
+    h+='<div class="li" onclick="openD('+m.id+')">'
+      +'<div class="li-img"><img src="'+purl(cid,88,116)+'" alt="" loading="lazy"></div>'
+      +'<div class="li-inf"><div class="li-t">'+m.title+'</div><div class="li-s">Ch.'+ch.num+' — '+ch.title+'</div><div class="li-g">'+m.g.join(' · ')+'</div></div>'
+      +'<div class="li-tm">'+ch.date+'</div>'
+      +'</div>';
+  });
+  document.getElementById('uList').innerHTML=h;
+
+  // Ranking
+  var sorted=M.slice().sort(function(a,b){return parseFloat(b.v)-parseFloat(a.v);}).slice(0,7);
+  h='';
+  var chgs=['▲ 2','▼ 1','—','▲ 1','▼ 2','—','▲ 3'];
+  sorted.forEach(function(m,i){
+    var nc='r'+(i<3?i+1:0), chg=chgs[i]||'—', cc=chg[0]==='▲'?'ru':chg[0]==='▼'?'rd':'';
+    h+='<div class="li" onclick="openD('+m.id+')">'
+      +'<div class="rn '+nc+'">'+(i+1)+'</div>'
+      +'<div class="li-img"><img src="'+purl(PIC.covers[m.id],88,116)+'" alt="" loading="lazy"></div>'
+      +'<div class="li-inf"><div class="li-t">'+m.title+'</div><div class="li-g"><span class="str">★</span>'+m.r+' · '+m.v+' views</div></div>'
+      +'<div class="rch '+cc+'">'+chg+'</div>'
+      +'</div>';
+  });
+  document.getElementById('rkList').innerHTML=h;
+
+  // Genres
+  var gs=[{i:'⚔️',n:'Action',c:'2.4K'},{i:'💕',n:'Romance',c:'1.8K'},{i:'✨',n:'Fantasy',c:'2.1K'},{i:'👻',n:'Horror',c:'980'},{i:'😂',n:'Comedy',c:'1.5K'},{i:'🎭',n:'Drama',c:'1.2K'},{i:'🌸',n:'Slice of Life',c:'870'},{i:'🚀',n:'Sci-Fi',c:'640'}];
+  h='';
+  gs.forEach(function(g){h+='<div class="gc" onclick="clickG(\''+g.n+'\')">'+'<div class="gi">'+g.i+'</div><div class="gn">'+g.n+'</div><div class="gc-c">'+g.c+'</div></div>';});
+  document.getElementById('gGrid').innerHTML=h;
+}
+
+function renderGrid(f) {
+  var list=f==='Semua'?M:M.filter(function(m){return m.g.indexOf(f)>=0;});
+  var h='';
+  list.forEach(function(m){
+    var cid=PIC.covers[m.id];
+    h+='<div class="mc" onclick="openD('+m.id+')">'
+      +'<div class="mc-img">'
+      +'<img src="'+purl(cid,240,320)+'" alt="'+m.title+'" loading="lazy">'
+      +'<button class="bmbtn'+(bms[m.id]?' on':'')+'" onclick="togBm(event,'+m.id+')">🔖</button>'
+      +'<div class="bdg '+bCls(m.b)+'">'+bLbl(m.b)+'</div>'
+      +'<div class="cov"><div class="cov-t">'+m.title+'</div><div class="cov-m"><span class="str">★</span> '+m.r+'</div></div>'
+      +'</div>'
+      +'<div class="mc-name">'+m.title+'</div><div class="mc-sub">'+m.tc+' ch</div>'
+      +'</div>';
+  });
+  if(!h) h='<div style="grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);">Tidak ada hasil.</div>';
+  document.getElementById('mGrid').innerHTML=h;
+}
+
+/* ================================================================
+   DETAIL
+================================================================ */
+function openD(id) {
+  curId=id; var m=M[id], cid=PIC.covers[id];
+  showPage('detail'); window.scrollTo(0,0);
+
+  var ci=document.getElementById('dcimg');
+  ci.src=purl(cid,720,520);
+  document.getElementById('dthumb').src=purl(cid,160,212);
+  document.getElementById('dbdg').textContent=bLbl(m.b);
+  document.getElementById('dbdg').className='dcb '+bCls(m.b);
+  document.getElementById('dcttl').textContent=m.title;
+  document.getElementById('dcg').textContent=m.g.join(' · ')+' · '+m.s;
+  document.getElementById('dtitle').textContent=m.title;
+
+  var th=''; m.g.forEach(function(g){th+='<span class="dtg">'+g+'</span>';});
+  th+='<span class="dtg">'+m.s+'</span><span class="dtg">⭐ '+m.r+'</span>';
+  document.getElementById('dtags').innerHTML=th;
+
+  document.getElementById('dstats').innerHTML=
+    '<div class="dsi"><div class="dsv">'+m.tc+'</div><div class="dsl">Chapter</div></div>'
+    +'<div class="dsi"><div class="dsv">'+m.v+'</div><div class="dsl">Views</div></div>'
+    +'<div class="dsi"><div class="dsv">★'+m.r+'</div><div class="dsl">Rating</div></div>'
+    +'<div class="dsi"><div class="dsv">'+(m.s==='Completed'?'✅':'🔄')+'</div><div class="dsl">'+m.s+'</div></div>';
+
+  document.getElementById('dsyn').innerHTML=m.sy;
+  // chs array: index 0 = chapter terbaru, index terakhir = chapter 1
+  var firstChIdx = m.chs.length - 1; // chapter 1 (awal)
+  var latestChIdx = 0; // chapter terbaru
+  // Cek apakah ada chapter yang sudah dibaca (gunakan localStorage)
+  var savedProgress = getSavedProgress(id);
+  if (savedProgress !== null && savedProgress < m.chs.length) {
+    document.getElementById('btnR').textContent = '▶️ Lanjut Ch.' + m.chs[savedProgress].num;
+    document.getElementById('btnR').onclick = function(){openCh(id, savedProgress);};
+  } else {
+    document.getElementById('btnR').textContent = '📖 Baca dari Awal';
+    document.getElementById('btnR').onclick = function(){openCh(id, firstChIdx);};
+  }
+  document.getElementById('btnS').textContent=bms[id]?'✅ Tersimpan':'🔖 Simpan';
+  sortD=true;
+  document.getElementById('bsort').textContent='↕ Terlama';
+  renderChs();
+}
+
+function renderChs() {
+  var m=M[curId], list=sortD?m.chs:m.chs.slice().reverse(), h='';
+  list.forEach(function(ch,i){
+    var ri=sortD?i:m.chs.length-1-i;
+    var thId=pick(PIC[m.gt]||PIC.action, ch.num * 3 + m.id);
+    h+='<div class="chi'+(ch.read?' done':'')+'" onclick="openCh('+curId+','+ri+')">'
+      +'<div class="chn">Ch.'+ch.num+'</div>'
+      +'<div class="chi-th"><img src="'+purl(thId,112,72)+'" alt="" loading="lazy"></div>'
+      +'<div class="chi-i"><div class="chi-t">'+ch.title+'</div><div class="chi-d">'+ch.date+(ch.read?' · ✓ Dibaca':'')+'</div></div>'
+      +(ch.isNew?'<div class="chnew">NEW</div>':'')
+      +(ch.isLock?'<div class="chlk">🔒</div>':'')
+      +'</div>';
+  });
+  document.getElementById('chlist').innerHTML=h;
+}
+
+function togSort(){sortD=!sortD;document.getElementById('bsort').textContent=sortD?'↕ Terlama':'↕ Terbaru';renderChs();}
+function togBmD(){if(bms[curId]){delete bms[curId];document.getElementById('btnS').textContent='🔖 Simpan';showT('Dihapus dari bookmark');}else{bms[curId]=true;document.getElementById('btnS').textContent='✅ Tersimpan';showT('Ditambahkan ke bookmark! 🔖');}saveBms();}
+
+/* ================================================================
+   READER
+================================================================ */
+function openCh(mid, chIdx) {
+  curId=mid; curCh=chIdx;
+  var m=M[mid], ch=m.chs[chIdx];
+  showPage('reader'); window.scrollTo(0,0);
+
+  document.getElementById('rttl').textContent=m.title;
+  document.getElementById('rsub').textContent='Chapter '+ch.num+' — '+ch.title;
+
+  var panels=buildPanels(m, ch.num);
+  document.getElementById('rcnt').textContent=panels.length+' panel';
+  document.getElementById('rinfo').textContent='Chapter '+ch.num+' dari '+m.tc+' · '+ch.title;
+
+  document.getElementById('rpanels').innerHTML=panels.join('');
+
+  document.getElementById('bprev').disabled=chIdx>=m.chs.length-1;
+  document.getElementById('bnext').disabled=chIdx<=0;
+  ch.read=true;
+  saveProgress(mid, chIdx);
+  // Update chapter list di background agar status "Dibaca" langsung terupdate saat kembali ke detail
+
+  var pb=document.getElementById('pgb');
+  pb.style.display='block'; pb.style.width='0%';
+  window.addEventListener('scroll', onScroll, {passive:true});
+}
+
+function onScroll(){
+  var d=document.documentElement, p=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;
+  document.getElementById('pgb').style.width=Math.min(p,100)+'%';
+}
+function navCh(dir){
+  // chs[0] = chapter terbaru, chs[length-1] = chapter pertama
+  // "Selanjutnya" (dir=1) = chapter lebih baru = index berkurang
+  // "Sebelumnya" (dir=-1) = chapter lebih lama = index bertambah
+  var m=M[curId], ni=curCh-dir;
+  if(ni>=0&&ni<m.chs.length) openCh(curId,ni);
+}
+function backD(){
+  window.removeEventListener('scroll',onScroll);
+  document.getElementById('pgb').style.display='none';
+  showPage('detail');
+  // Update tombol baca berdasarkan progress terbaru
+  var m=M[curId];
+  var savedProgress = getSavedProgress(curId);
+  if (savedProgress !== null && savedProgress < m.chs.length) {
+    document.getElementById('btnR').textContent = '▶️ Lanjut Ch.' + m.chs[savedProgress].num;
+    document.getElementById('btnR').onclick = function(){openCh(curId, savedProgress);};
+  }
+  renderChs();
+  window.scrollTo(0,0);
+}
+
+/* ================================================================
+   UTILS
+================================================================ */
+function showPage(n){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});document.getElementById('page-'+n).classList.add('active');window.scrollTo(0,0);}
+function goHome(){window.removeEventListener('scroll',onScroll);document.getElementById('pgb').style.display='none';showPage('home');}
+function fG(el,g){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});el.classList.add('on');renderGrid(g);}
+function clickG(g){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');if(t.textContent.indexOf(g)>=0)t.classList.add('on');});renderGrid(g);document.getElementById('mGrid').scrollIntoView({behavior:'smooth'});}
+function togBm(e,id){e.stopPropagation();if(bms[id]){delete bms[id];showT('Dihapus dari bookmark');}else{bms[id]=true;showT('Ditambahkan ke bookmark! 🔖');}saveBms();renderGrid('Semua');}
+function doSearch(v){v=v.toLowerCase().trim();if(v.length>1){var res=M.filter(function(m){return m.title.toLowerCase().indexOf(v)>=0||m.g.some(function(g){return g.toLowerCase().indexOf(v)>=0;});});var h='';if(!res.length){h='<div style="grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);">Tidak ada hasil untuk "'+v+'"</div>';}else{res.forEach(function(m){var cid=PIC.covers[m.id];h+='<div class="mc" onclick="openD('+m.id+')">'+'<div class="mc-img"><img src="'+purl(cid,240,320)+'" alt="'+m.title+'" loading="lazy"><div class="cov"><div class="cov-t">'+m.title+'</div></div></div>'+'<div class="mc-name">'+m.title+'</div><div class="mc-sub">'+m.g[0]+'</div></div>';});}document.getElementById('mGrid').innerHTML=h;}else{renderGrid('Semua');}}
+function oMod(t){document.querySelectorAll('.ov').forEach(function(o){o.classList.remove('on');});document.getElementById('ov-'+t).classList.add('on');}
+function cMod(t){document.getElementById('ov-'+t).classList.remove('on');}
+function fakeL(){document.querySelectorAll('.ov').forEach(function(o){o.classList.remove('on');});showT('Berhasil masuk! Selamat membaca 📖');}
+var tT;function showT(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on');},2800);}
+
+// ── Filter dropdown ──
+var filterOpen = false;
+var activeFilter = 'Semua';
+function togFilter() {
+  var drop = document.getElementById('fdrop');
+  filterOpen = !filterOpen;
+  drop.style.display = filterOpen ? 'block' : 'none';
+  if (filterOpen) {
+    var genres = ['Semua','Action','Romance','Fantasy','Horror','Comedy','Drama','Sci-Fi','Slice of Life','Thriller','Adventure'];
+    var h = '';
+    genres.forEach(function(g){
+      h += '<div class="fdrop-opt'+(activeFilter===g?' on':'')+'" onclick="applyFilter(\''+g+'\')">' + g + '</div>';
+    });
+    document.getElementById('fdrop-opts').innerHTML = h;
+    // Close when clicking outside
+    setTimeout(function(){
+      document.addEventListener('click', closeFilterOutside, {once:true});
+    }, 10);
+  }
+}
+function closeFilterOutside(e) {
+  var drop = document.getElementById('fdrop');
+  if (drop && !drop.contains(e.target)) {
+    drop.style.display = 'none';
+    filterOpen = false;
+  }
+}
+function applyFilter(g) {
+  activeFilter = g;
+  document.getElementById('fdrop').style.display = 'none';
+  filterOpen = false;
+  // Sync dengan tab
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.classList.remove('on');
+    if(t.textContent.replace(/[^a-zA-Z\-]/g,'').toLowerCase() === g.toLowerCase() || (g==='Semua' && t.textContent.indexOf('Semua')>=0)) t.classList.add('on');
+  });
+  renderGrid(g);
+  showT('Filter: ' + g);
+}
+
+renderHome();
+</script>
+</body>
+</html>
